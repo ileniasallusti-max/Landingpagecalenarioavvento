@@ -202,7 +202,7 @@ footer a { text-decoration: none; color: #fff; }
 @keyframes sh { 0%,60% { transform: translateX(0) skewX(-18deg); } 88%,100% { transform: translateX(340px) skewX(-18deg); } }
 .spk { transform-box: view-box; animation: sp 3s ease-in-out infinite; opacity: 0; }
 @keyframes sp { 0%,100% { opacity: 0; transform: scale(.1); } 50% { opacity: 1; transform: scale(1) rotate(90deg); } }
-@media (prefers-reduced-motion: reduce) { .gl, .sheen, .spk, .hang, .bulb, .end .big, .tl, .star, .emo .tree { animation: none !important; } html.js .rv { opacity: 1; transform: none; transition: none; } }
+@media (prefers-reduced-motion: reduce) { html.js .rv { transition-duration: .4s; } }
 </style>
 </head>
 <body>
@@ -545,7 +545,7 @@ ${sparks}
 
   // neve di brillantini
   document.querySelectorAll("canvas.snow").forEach(cv => {
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const still = false; // la neve scende sempre, anche con "Riduci movimento"
     const g = cv.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 2);
     let W, H, P = [];
     const mk = any => ({ x: Math.random() * W, y: any ? Math.random() * H : -8, r: (1.2 + Math.random() * 2.2) * dpr, v: (.25 + Math.random() * .5) * dpr, d: (Math.random() - .5) * .3 * dpr, p: Math.random() * 6, star: Math.random() < .22 });
